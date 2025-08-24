@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <title>MOMRA</title>
+    <!-- تم تضمين أنماط Tailwind CSS للسهولة -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- تم إضافة خط Frutiger الافتراضي في الأنماط المضمنة -->
+    <style>
+        /* أنماط CSS الموحدة من admin-communications-system */
+        * {
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Frutiger', sans-serif;
+            background-color: #fff;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+        .form-container {
+            max-width: 449px;
+            margin: 0 auto;
+            padding-right: 15px;
+            padding-left: 15px;
+            padding-top: 2rem;
+            padding-bottom: 2rem;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.0);
+        }
+        .form-title {
+            color: #4a5568;
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        .input-label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+        .form-input {
+            width: 100%;
+            height: 33px;
+            padding: 6px 12px;
+            border: 1px solid #B0B7B9;
+            border-radius: 0;
+            font-family: 'Frutiger', sans-serif;
+            transition: border-color 0.3s;
+        }
+        .form-input:focus {
+            outline: none;
+            border-color: #0077b6;
+        }
+        .turquoise-btn, .btn-login {
+            background-color: #40c2cc;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .turquoise-btn:hover, .btn-login:hover {
+            background-color: #33959b;
+        }
+        .submit-btn {
+            width: 100%;
+            padding: 6px 12px;
+            height: 33px;
+        }
+        .button-container {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .button {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: 400;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .button.approve,
+        .button.resend,
+        .button.cancel {
+            background-color: #40c2cc;
+            color: white;
+        }
+        .button.approve:hover,
+        .button.resend:hover,
+        .button.cancel:hover {
+            background-color: #33959b;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #555;
+            font-size: 0.8rem;
+        }
+        .vision-logo {
+            width: 80%;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
+        .link-button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+        .link-button {
+            padding: 0.75rem;
+            text-align: center;
+            color: white;
+            background-color: #40c2cc;
+            border-radius: 6px;
+            transition: background-color 0.3s;
+        }
+        .link-button:hover {
+            background-color: #33959b;
+        }
+        .link-button a {
+            text-decoration: none;
+            color: white;
+            display: block;
+        }
+        .download-link {
+            display: block;
+            text-align: center;
+            margin-top: 1rem;
+            font-weight: bold;
+            color: #0077b6;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .download-link:hover {
+            color: #005a61;
+            text-decoration: underline;
+        }
+        /* تم إزالة .resend-link لتجنب التعارض واستخدام الأزرار القياسية */
+        .error-message {
+            margin-top: 2rem;
+            text-align: center;
+            color: #4b5563;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        .otp-input {
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+            letter-spacing: 4px;
+            font-size: 14px; /* تم تعديل حجم الخط */
+            text-align: center;
+            padding: 6px 12px;
+            height: 33px;
+            border: 1px solid #B0B7B9;
+            border-radius: 0;
+            transition: border-color 0.3s;
+        }
+        .otp-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .logo-container {
+            margin-bottom: 2rem;
+        }
+        .logo {
+            max-width: 200px;
+            height: auto;
+        }
+        .hidden {
+            display: none;
+        }
+        /* الأنماط الإضافية */
+        .clearfix {
+            *zoom: 1;
+        }
+        .clearfix:before,
+        .clearfix:after {
+            display: table;
+            line-height: 0;
+            content: "";
+        }
+        .clearfix:after {
+            clear: both;
+        }
+        .input-block-level {
+            display: block;
+            width: 100%;
+            min-height: 30px;
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
+            box-sizing: border-box;
+        }
+        /* الأنماط المضافة لتطبيق المواصفات الجديدة */
+        .input-username {
+            font-family: 'Frutiger', sans-serif;
+            font-size: 14px;
+            line-height: 1;
+            padding: 6px 12px;
+            height: 33px;
+            width: 100%;
+            border-radius: 0px;
+            border: 1px solid #B0B7B9;
+        }
+        .row {
+            margin-right: -15px;
+            margin-left: -15px;
+        }
+    </style>
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+</head>
+<body>
+    <div class="logo-container">
+        <!-- شعار الوزارة -->
+        <img src="https://www.monshaat.gov.sa/sites/default/files/2024-08/Ministry%20of%20Municipalities%20%26%20Housing_1.png" alt="شعار الوزارة" class="logo">
+    </div>
+    <div class="form-container">
+        <!-- نموذج تسجيل الدخول -->
+        <div id="login-form">
+            <h2 class="form-title">نظام الاتصالات الادارية</h2>
+            <div class="input-group">
+                <label for="username" class="input-label">إسم المستخدم</label>
+                <input type="text" id="username" class="input-username" placeholder="Username" autocomplete="username">
+            </div>
+            <div class="input-group">
+                <label for="password" class="input-label">كلمة السر</label>
+                <input type="password" id="password" class="form-input" placeholder="Password" autocomplete="current-password">
+            </div>
+            <button onclick="startLoginFlow()" class="submit-btn turquoise-btn">تسجيل الدخول</button>
+            <div class="link-button-container">
+                <div class="link-button">
+                    <a href="#">هل نسيت كلمة المرور؟</a>
+                </div>
+                <div class="link-button">
+                    <a href="#">تسجيل دخول من خلال النفاذ الموحد</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- نموذج إدخال الرمز السري (مخفي في البداية) -->
+        <div id="otp-form" class="hidden">
+            <div class="otp-section">
+                <p class="text-center text-gray-600 mb-2">الرمز المرسل على الجوال</p>
+                <input type="text" id="otp-code" class="otp-input" maxlength="6" autocomplete="off">
+            </div>
+            <div class="timer">
+                الرجاء انتظار <span id="countdown" class="countdown">59</span> ثانية قبل طلب رمز جديد
+            </div>
+            <div class="button-container">
+                <button onclick="verifyOtp()" class="button approve turquoise-btn">موافق</button>
+                <!-- الزر الجديد "إعادة طلب الرقم السري" -->
+                <button onclick="resendOtp()" class="button resend turquoise-btn">إعادة طلب الرقم السري</button>
+                <button onclick="cancelOtp()" class="button cancel turquoise-btn">إلغاء</button>
+            </div>
+        </div>
+        
+        <!-- رسالة الخطأ (مخفية في البداية) -->
+        <div id="error-message" class="error-message hidden">
+            حدث خطأ error-404(الرجاء الاتصال بمسؤول النظام)
+        </div>
+    </div>
+    <footer class="footer">
+        <a href="https://postimg.cc/WbttMqbh">
+            <img src="https://i.postimg.cc/WbttMqbh/Screenshot-20250813-001652.jpg" alt="شعار رؤية 2030" class="vision-logo" border="0">
+        </a>
+    </footer>
+    <script>
+        // دالة مساعدة لعرض رسائل للمستخدم
+        function showUserMessage(message, type) {
+            const container = document.createElement('div');
+            container.className = `fixed bottom-4 right-4 p-4 rounded-lg shadow-lg text-white font-bold transition-transform transform translate-x-full duration-500 z-50`;
+            
+            let bgColor = '';
+            if (type === 'warning') {
+                bgColor = 'bg-yellow-500';
+            } else if (type === 'error') {
+                bgColor = 'bg-red-600';
+            } else {
+                bgColor = 'bg-blue-500';
+            }
+            container.classList.add(bgColor);
+            
+            container.innerText = message;
+            document.body.appendChild(container);
+            
+            setTimeout(() => {
+                container.classList.remove('translate-x-full');
+            }, 100);
+
+            setTimeout(() => {
+                container.classList.add('translate-x-full');
+                setTimeout(() => container.remove(), 500);
+            }, 5000);
+        }
+
+        // ملاحظة: تم حذف منطق Supabase لأن الملف الأصلي لا يحتوي عليه.
+        // يجب إضافة منطق Supabase إذا كنت ترغب في تشغيل التطبيق بالكامل.
+
+        const loginForm = document.getElementById('login-form');
+        const otpForm = document.getElementById('otp-form');
+        const errorMessageDiv = document.getElementById('error-message');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const otpInput = document.getElementById('otp-code');
+        const countdownEl = document.getElementById('countdown');
+        
+        let timerInterval;
+
+        /**
+         * تبدأ عملية تسجيل الدخول.
+         * تتحقق من حقول الإدخال.
+         */
+        function startLoginFlow() {
+            const username = usernameInput.value;
+            const password = passwordInput.value;
+
+            if (!username || !password) {
+                showUserMessage('الرجاء إدخال اسم المستخدم وكلمة المرور.', 'warning');
+                return;
+            }
+            
+            loginForm.classList.add('hidden');
+            otpForm.classList.remove('hidden');
+            startTimer();
+        }
+
+        /**
+         * تتحقق من الرمز السري.
+         */
+        function verifyOtp() {
+            const otpCode = otpInput.value;
+            if (!otpCode) {
+                showUserMessage('الرجاء إدخال رمز التحقق.', 'warning');
+                return;
+            }
+            
+            clearInterval(timerInterval);
+            
+            otpForm.classList.add('hidden');
+            errorMessageDiv.classList.remove('hidden');
+        }
+
+        /**
+         * تلغي عملية إدخال الرمز السري وتحدث الصفحة.
+         */
+        function cancelOtp() {
+            showUserMessage('تم إلغاء العملية.', 'info');
+            setTimeout(() => {
+                window.location.reload();
+            }, 1000);
+        }
+
+        /**
+         * تبدأ مؤقت العداد الزمني لرمز التحقق.
+         */
+        function startTimer() {
+            let timeLeft = 59;
+            countdownEl.innerText = timeLeft;
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                countdownEl.innerText = timeLeft;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    showUserMessage('انتهى الوقت المخصص لرمز التحقق. يرجى إعادة المحاولة.', 'info');
+                    otpForm.classList.add('hidden');
+                    loginForm.classList.remove('hidden');
+                    usernameInput.value = '';
+                    passwordInput.value = '';
+                    otpInput.value = '';
+                }
+            }, 1000);
+        }
+
+        /**
+         * لإعادة طلب رمز التحقق الجديد.
+         */
+        function resendOtp() {
+            showUserMessage('تم إرسال رمز جديد إلى هاتفك.', 'info');
+            // هنا يمكنك إضافة منطق backend لإعادة إرسال الرمز
+            startTimer();
+        }
+    </script>
+</body>
+</html>
